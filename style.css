@@ -1,0 +1,57 @@
+/* 色は pocora のテーマ（app/src/main/java/app/pocora/ui/theme）と同じ値 */
+:root {
+  --bg: #F8FBFC;        /* gray/50 */
+  --text: #202527;      /* gray/950 */
+  --muted: #363C3D;     /* gray/900 */
+  --line: #D9DFE0;
+  --card: #FFFFFF;
+  --link: #0074AF;      /* blue/700（白と 5.1:1） */
+  --accent-bg: #EAF8FF; /* blue/50 */
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #202527;      /* gray/950 */
+    --text: #F8FBFC;    /* gray/50 */
+    --muted: #AAB1B2;   /* gray/400 */
+    --line: #363C3D;    /* gray/900 */
+    --card: #2A3032;
+    --link: #72D1FF;    /* blue/300 */
+    --accent-bg: #004165; /* blue/900 */
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif;
+  font-size: 1rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  line-break: strict;
+}
+main { max-width: 40rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+h1 { font-size: 1.5rem; line-height: 1.4; margin: 0 0 1rem; }
+h2 { font-size: 1.2rem; line-height: 1.5; margin: 2.5rem 0 0.75rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+p, ul { margin: 0 0 1rem; }
+ul { padding-left: 1.25rem; }
+li { margin-bottom: 0.5rem; }
+a { color: var(--link); }
+.lead { font-size: 1.05rem; }
+.note { color: var(--muted); font-size: 0.95rem; }
+.points { list-style: none; padding: 0; display: grid; gap: 0.75rem; }
+.points li { background: var(--accent-bg); border-radius: 12px; padding: 1rem 1.125rem; margin: 0; }
+.points strong { display: block; font-size: 1.05rem; margin-bottom: 0.25rem; }
+dl.records { margin: 0 0 1rem; display: grid; gap: 0.75rem; }
+dl.records div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0.875rem 1.125rem; }
+dl.records dt { font-weight: 700; }
+dl.records dd { margin: 0; }
+.contact { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.125rem; }
+.contact p { margin: 0; }
+footer { margin-top: 3rem; color: var(--muted); font-size: 0.9rem; }
+/* 見出しを言葉の途中で折り返さない（文字200%のとき） */
+h1, h2, dt, .points strong { word-break: auto-phrase; }
+.nobr { display: inline-block; }
+.keep { word-break: keep-all; }
