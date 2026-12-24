@@ -1,127 +1,92 @@
-/* トップページだけの見た目。空と地平線は、ストアの画像（2026年12月23日決定）と同じ色 */
-@font-face { font-family: "Pocora Heading"; src: url(img/heading.woff2) format("woff2"); font-weight: 800; font-display: swap; } /* Noto Sans JP 800 から、見出しの字だけ。見出しを変えたら作り直す */
-:root { --ink: #172e53; --navy: #0a152b; --link: #0074AF; --w: min(100vw - 2.5rem, 465px); --dp: calc(var(--w) / 352); }
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; color-scheme: light; }
-body { margin: 0; background: #fff; color: var(--ink); font: 1.0625rem/1.85 system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif; line-break: strict; overflow-wrap: anywhere; overflow-x: clip; }
-.wrap { width: min(100% - 2.5rem, 66rem); margin-inline: auto; }
-h1, h2 { font-family: "Pocora Heading", "Noto Sans JP", "Hiragino Sans", sans-serif; font-weight: 800; letter-spacing: -.02em; line-height: 1.32; margin: 0; word-break: auto-phrase; }
-h1 { font-size: min(clamp(2.375rem, 1.5rem + 3.4vw, 3.75rem), 12vw); }
-h2 { font-size: min(clamp(2rem, 1.4rem + 2.6vw, 3.25rem), 12vw); }
-h3 { font-size: 1.375rem; line-height: 1.45; margin: 0 0 .5rem; word-break: auto-phrase; }
+/* LP の B「白地に、アプリの画面を大きく」。色は design/pocora/DESIGN.md の表（12月25日決定） */
+@font-face { font-family: "Pocora Heading"; src: url(img/heading.woff2?v=38c31fae) format("woff2"); font-weight: 700; font-display: swap; } /* Noto Sans JP 700 から、見出しの字だけ。見出しを変えたら作り直す */
+:root { --ink: #15294e; --sub: #465d80; --navy: #0a152b; --link: #335eb6; --r: clamp(28px, 4vw, 44px); }
+* { box-sizing: border-box; min-width: 0; }
+html { color-scheme: light; -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: #fff; color: var(--ink); font: 400 1.0625rem/1.8 system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif; line-break: strict; overflow-wrap: anywhere; overflow-x: clip; }
+img { display: block; height: auto; max-width: 100%; }
+p, h1, h2, figure, ol, ul { margin: 0; padding: 0; } ol, ul { list-style: none; }
+p, summary { text-wrap: pretty; word-break: auto-phrase; }
+.wrap { width: min(100% - 2.5rem, 68rem); margin-inline: auto; }
+h1, h2 { font-family: "Pocora Heading", "Noto Sans JP", "Hiragino Sans", sans-serif; font-weight: 700; letter-spacing: -.02em; line-height: 1.32; font-feature-settings: "palt"; }
 h1 span, h2 span { display: inline-block; }
-p { margin: 0 0 1rem; }
-p, dd, #steps li { text-wrap: pretty; }
+h1 { font-size: min(clamp(2.375rem, 1.6rem + 3.2vw, 4rem), 10.6vw); }
+h2 { font-size: min(clamp(1.875rem, 1.4rem + 2.2vw, 3rem), 9.4vw); text-align: center; }
 a { color: var(--link); }
-a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 4px; }
-.button { display: block; width: fit-content; max-width: 100%; padding: .875rem 1.75rem; border-radius: 999px; background: var(--link); color: #fff; font-weight: 700; line-height: 1.5; text-align: center; text-decoration: none; }
-.button:hover { background: #005e8f; }
-.button:focus-visible { outline-color: var(--ink); border-radius: 999px; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 4px; border-radius: 6px; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: .75rem; min-height: 56px; padding: .75rem 1.75rem; border-radius: 28px; background: var(--link); color: #fff; font-weight: 700; line-height: 1.4; text-decoration: none; transition: transform .2s; }
+.button:hover { background: #294374; } .button:active { transform: scale(.97); } .button:focus-visible { border-radius: 28px; }
+main > section { margin-top: clamp(5rem, 10vw, 9rem); }
+.sub { max-width: 34em; margin: .75rem auto 0; text-align: center; color: var(--sub); }
+.sub.after { margin-top: 1.25rem; }
 
-/* 実装の画面。切り抜きと拡大だけ */
-.ui { position: relative; margin: 0; width: var(--w); }
-.ui img { position: relative; display: block; width: 100%; height: auto; }
-dt, .button { word-break: auto-phrase; }
-figcaption { position: relative; margin-top: 1rem; font-size: .875rem; line-height: 1.6; text-align: center; }
-/* 画面の地の色を、画面と同じ高さで左右へ延ばし、継ぎ目をなくす */
-.dark::before { content: ""; position: absolute; left: -100vw; right: -100vw; }
-.dark::before { top: -200vh; height: calc(200vh + 357 * var(--dp) + 60rem); background: linear-gradient(#0c1932 100vh, #102041 calc(200vh - 14 * var(--dp)), #294373 calc(200vh + 357 * var(--dp))); }
+.hero { text-align: center; padding-top: clamp(2rem, 5vw, 4rem); }
+.brand { display: grid; justify-items: center; gap: .625rem; font-weight: 700; font-size: 1.375rem; line-height: 1; }
+.brand img { border-radius: 17px; }
+.who { margin-top: 1.5rem; font-weight: 700; color: var(--sub); }
+.hero h1 { margin-top: .25rem; } .hero .button { margin-top: 1.5rem; }
+.spec { margin-top: .625rem; font-size: .9375rem; color: var(--sub); }
+.stage { position: relative; isolation: isolate; overflow: clip; display: grid; justify-items: center; margin-top: 1.75rem; padding: clamp(3.25rem, 6vw, 4.5rem) 1.25rem clamp(1.25rem, 5vw, 4rem); border-radius: var(--r); background: linear-gradient(#7db8f4, #cfe5fb, #ffd7b0); }
+.main { width: min(100%, 27rem); filter: drop-shadow(0 18px 36px #15294e26); position: relative; z-index: 1; }
 
-/* 夜明け前 */
-.hero { position: relative; overflow: clip; background: #0c1932; color: #fff; }
-.hero .wrap { display: grid; gap: 2.5rem; justify-items: center; padding: 1.25rem 0 11rem; }
-.brand { position: relative; z-index: 1; justify-self: start; display: flex; align-items: center; gap: .625rem; margin: 0; font-weight: 700; font-size: 1.25rem; line-height: 1; }
-.brand img { border-radius: 10px; }
-.hero-text { position: relative; z-index: 1; justify-self: start; }
-.hero-text p { max-width: 31em; margin: 1.5rem 0 2rem; }
-.hero-text .who { margin: 0 0 1rem; font-weight: 700; color: #ffe4cc; }
-.hero-text .spec { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: 1.25rem 0 0; font-size: .9375rem; }
-.hero .button { background: #fff; color: var(--navy); }
-.hero .button:hover { background: #ffe4cc; }
-.hero .button:focus-visible { outline-color: #fff; }
-.glow { position: absolute; inset: auto 0 0; height: 9rem; background: radial-gradient(ellipse 58% 62% at 62% 78%, #ffd9b4, #f9b795cc 30%, #c98a9a66 62%, #c98a9a00); }
-.glow::after { content: ""; position: absolute; left: -12%; right: -12%; top: 60%; height: 12rem; border-radius: 50% 50% 0 0 / 5rem; background: #b9dbfa; }
+.tile { border-radius: var(--r); overflow: clip; }
+.pair, .two { display: grid; gap: clamp(.75rem, 2vw, 1.5rem); margin-top: 1.75rem; }
+.pair { grid-template-columns: 1fr 1fr; } @media (max-width: 480px) { .pair { gap: .5rem; } .pair .tile { border-radius: 26px; } }
+.pair .tile { display: grid; place-items: center; padding: clamp(.5rem, 6vw - 1rem, 4.5rem) clamp(.5rem, 5vw - 1rem, 4rem); }
+.pair img { width: min(100%, 17rem); }
+.walk { background: linear-gradient(#fbcfaa, #ffe9cf); } .sleep { background: linear-gradient(#0a152b, #294374); }
+.two .tile { padding: 1.75rem 1rem 1rem; }
+figcaption { display: flex; align-items: baseline; gap: .75rem; margin: 0 .5rem 1rem; font-weight: 700; } figcaption b { font: 700 1.75rem/1 "Pocora Heading", "Noto Sans JP", sans-serif; }
+/* 送ると歩く場面を、画面に留める。留めるときは、上下の余白を場面の中で持つ */
+.stay { height: 200svh; } main > .stay { margin-top: 1rem; } main > .stay + section { margin-top: 0; } .stay .keepin { position: sticky; top: 0; height: 100svh; display: grid; align-content: center; }
+/* 送ると歩く場面。歩いた分（--n）で、空が昼 → 夕方 → 夜に変わる */
+.try { --n: 0; position: relative; isolation: isolate; display: grid; justify-items: center; margin-top: 1.75rem; padding: 1.75rem 1rem; background: linear-gradient(#4aa3ec, #a9d7fb, #dff1ff); }
+.dusk, .late { position: absolute; inset: 0; z-index: -1; transition: opacity .8s; } .dusk { background: linear-gradient(#1d3767, #5a5486, #b57f97, #f9b795); opacity: calc(var(--n) / 3); } .late { background: linear-gradient(#0a152b, #294374); opacity: calc(var(--n) - 3); }
+.try figcaption { display: grid; width: min(100%, 27rem); margin: 0 0 1rem; padding: .5rem 1rem; border-radius: 1.5rem; background: #fff; } .try figcaption span { grid-area: 1 / 1; display: flex; align-items: baseline; gap: .75rem; transition: opacity .4s; } .try .z, .done .a { opacity: 0; visibility: hidden; } .done .z { opacity: 1; visibility: visible; }
+.try { grid-template-columns: minmax(0, 1fr); } .card { position: relative; width: min(100%, 27rem, max(15rem, (100svh - 26rem) * 1.19)); aspect-ratio: 744 / 622; } .card img, .card canvas { position: absolute; left: 0; top: 0; width: 100%; } .ready .card img { opacity: 0; }
+.feet { display: flex; justify-content: space-between; fill: #bf5427; } .feet svg { width: 24px; transform: rotate(80deg); } .feet svg:nth-child(even) { transform: translateY(12px) rotate(80deg) scaleX(-1); }
+.try .feet { width: min(100%, 25rem); height: 40px; margin-top: .75rem; fill: #fff; } .try .feet svg { opacity: 0; } .try .feet .on { opacity: 1; animation: pop .4s cubic-bezier(.3, 1.8, .5, 1); } @keyframes pop { from { scale: 0; } }
+.spark { position: absolute; z-index: 2; margin: -6px; border-radius: 50%; background: #ffcf9c; box-shadow: 0 0 12px #ff955f; pointer-events: none; }
+/* 歩数と睡眠のカードの下に、足あとと夜空を置く */
+.pair .tile { align-content: center; gap: .5rem; cursor: pointer; } .pair .feet, .stars { width: min(100%, 15rem); height: 44px; } .pair .feet { padding: 0 .25rem; }
+.stars { position: relative; } .stars b { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #fff; } .stars b:nth-child(1) { left: 8%; top: 40%; } .stars b:nth-child(2) { left: 24%; top: 75%; } .stars b:nth-child(3) { left: 38%; top: 18%; } .stars b:nth-child(4) { left: 52%; top: 62%; } .stars b:nth-child(5) { left: 64%; top: 12%; } .stars b:nth-child(6) { left: 94%; top: 80%; } .stars svg { position: absolute; right: 10%; top: 4px; width: 32px; fill: #ffcf9c; }
+.rise { position: absolute; z-index: 0; right: max(1.25rem, 50% - 17rem); top: 1rem; width: 5rem; height: 5rem; border-radius: 50%; background: #fff; box-shadow: 0 0 40px 12px #fff6e6b0; }
 
-/* 動く紹介。朝の空 */
-.day { background: linear-gradient(#b9dbfa, #eaf4fe 60%, #fff); padding: 3rem 0 4rem; }
-.day .wrap { display: grid; gap: 1.25rem; justify-items: center; }
-.movie { width: var(--w); display: grid; gap: .75rem; justify-items: center; }
-.movie video { display: block; width: 100%; height: auto; border-radius: 28px; background: #f0f6ff; box-shadow: 0 1.25rem 3rem #2a5a9633; }
-.movie button { min-height: 44px; padding: .5rem 1.25rem; border: 0; border-radius: 999px; background: #fff; color: var(--ink); font: inherit; font-size: .9375rem; font-weight: 700; cursor: pointer; }
-.movie button:hover { background: #dcecfb; }
-.movie button:focus-visible, summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-#steps { width: 100%; max-width: 30rem; margin: 0; padding: 0; list-style: none; }
-#steps li { display: grid; grid-template-columns: 4.5em 1fr; padding: .5rem 1rem; border-radius: 16px; transition: background .3s; }
-#steps .on { background: #fff; }
-#steps b { font-size: 1.125rem; }
-.note { margin: 0; font-size: .875rem; line-height: 1.7; }
+.dawn { --d: 1; position: relative; color: #fff; }
+.pin { position: relative; isolation: isolate; overflow: clip; display: grid; align-content: center; padding: clamp(2.5rem, 7svh, 6rem) 0; background: linear-gradient(#0a152b, #101f40); }
+.hold { height: 260svh; } .hold .pin { position: sticky; top: 0; height: 100svh; padding-block: 0; }
+.sky { position: absolute; inset: 0; z-index: -2; opacity: var(--d); background: linear-gradient(#0a152b, #1d3767, #5a5486, #b57f97, #f9b795); }
+.sun { position: absolute; z-index: -1; right: max(-15vw, -3.25rem); top: calc(100% - var(--d) * (100% - 4rem)); width: 5.5rem; height: 5.5rem; border-radius: 50%; background: #fff; opacity: min(1, var(--d) * 3); box-shadow: 0 0 40px 12px #fff6e680; }
+.dawn .sub { color: #fff; }
+.turn { position: relative; width: min(100%, 27rem, max(15rem, (100svh - 19rem) * .97)); margin: 1.5rem auto 0; filter: drop-shadow(0 20px 40px #0a152b40); }
+.turn .day { position: absolute; inset: 0; width: 100%; height: 100%; clip-path: inset(calc(100% - var(--d) * 100%) 0 0 0); } /* 朝の光が下から上がるように替わる。途中でも、数字は必ず読める */
+/* 前の日と今朝を、画面の下に並べる。今朝の値は、メーターが動いたら明るくなる */
+.step { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .25rem .875rem; width: fit-content; margin: 1.25rem auto 0; padding: .375rem 1.25rem; border-radius: 1.75rem; background: #0a152b; font-weight: 700; line-height: 1.6; }
+.step b { font-size: 1.375rem; font-weight: 700; } .step i { width: 1.75rem; height: 2px; background: currentColor; position: relative; } .step i::after { content: ""; position: absolute; right: 0; top: -4px; width: 8px; height: 8px; border: solid; border-width: 2px 2px 0 0; transform: rotate(45deg); }
+.step .now b { color: #ffcf9c; } .hold:not(.after) .now, .hold:not(.after) .step i { display: none; } .hold.after .now { animation: now .6s; } @keyframes now { from { opacity: 0; } }
+.dawn .sub span { display: inline-block; }
 
-/* できること */
-.can { padding: 4rem 0 5rem; }
-.grid { display: grid; gap: 3.5rem; margin-top: 2.5rem; }
-.grid p { margin-bottom: 1.25rem; }
-.tile { margin: 0; }
-.tile img { display: block; width: 100%; height: auto; border-radius: 24px; border: 1px solid #cfdcea; padding: 1rem; background: #fff; }
-.meter img { padding: 0; }
+.words .tile { padding: clamp(1.75rem, 4vw, 3.5rem); } .words h2 { text-align: left; font-size: min(clamp(1.625rem, 1.3rem + 1.4vw, 2.25rem), 8vw); }
+.keep { background: #f1f5fc; } .keep p { margin-top: .75rem; } .keep svg { width: 56px; margin: 0 0 .75rem -5px; fill: none; stroke: var(--link); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.maker { background: #ffe9cf; } .by { display: flex; align-items: center; gap: .875rem; margin-bottom: 1.25rem; font-weight: 700; } .by img { width: 96px; height: 96px; flex: none; } .maker p + p { margin-top: .75rem; }
 
-/* 約束。夕方の空 */
-.promise { background: linear-gradient(#ffe9cf, #fbcfaa); padding: 5rem 0; }
-.promise dl { display: grid; gap: 2rem; margin: 2.5rem 0 0; }
-dt { font-weight: 700; font-size: 1.375rem; line-height: 1.45; }
-dd { margin: .5rem 0 0; }
+.join { text-align: center; }
+.join ol { display: grid; gap: .75rem; width: min(100%, 24rem); margin: 1.5rem auto 0; } .join .button { width: 100%; justify-content: flex-start; } .join b { display: grid; place-items: center; flex: none; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: #fff; color: var(--navy); line-height: 1; }
+.fine { max-width: 26em; margin: 1.25rem auto 0; font-size: .9375rem; color: var(--sub); }
+#test { scroll-margin-top: 2rem; }
 
-/* 夜 */
-.night { background: linear-gradient(#0a152b, #1d3767); color: #fff; padding: 5rem 0 6rem; }
-.night dl { display: grid; gap: 2rem; margin: 2.5rem 0; }
-.night svg { display: block; width: 2.5rem; margin-bottom: .75rem; fill: none; stroke: #ffcfaa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.night a { color: #ffcfaa; }
+.faq > div { max-width: 44rem; margin: 1.5rem auto 0; }
+details { border-bottom: 1px solid #d5deec; } summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 64px; font-weight: 700; cursor: pointer; list-style: none; } summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-size: 1.5rem; font-weight: 400; } [open] summary::after { content: "−"; } details p { padding-bottom: 1.25rem; }
+footer { max-width: 44rem; margin-top: 4rem; padding-bottom: 3rem; font-size: .9375rem; color: var(--sub); } footer h2 { font: 700 1.0625rem/1.6 system-ui, sans-serif; text-align: left; color: var(--ink); letter-spacing: 0; } footer p { margin-top: .5rem; } footer ul { margin-top: 1rem; } footer li { min-height: 44px; }
 
-/* 次の朝。テストの参加 */
-.sky { position: relative; overflow: clip; }
-.sky h2 { position: relative; width: min(100%, 66rem); margin-inline: auto; }
-.sun { position: absolute; width: 8.5rem; aspect-ratio: 1; border-radius: 50%; background: linear-gradient(#fff, #fff6e6); box-shadow: 0 0 3rem 1rem #fff8; right: max(1.5rem, 50vw - 33rem); bottom: .25rem; }
-.dawn .sky { padding: 3rem 1.25rem 13rem; background: linear-gradient(#1d3767, #45477a calc(100% - 17rem), #6f5a8a calc(100% - 13rem), #b57f97 calc(100% - 9rem), #f9b795 calc(100% - 5rem)); color: #fff; }
-.ground { position: relative; margin-top: -4.5rem; overflow: clip; background: #fff; border-radius: 50% 50% 0 0 / 4.5rem; padding: 5rem 0 4rem; }
-.ground .wrap, .faq .wrap { max-width: 44rem; }
-.dawn ol { margin: 2rem 0; padding: 0; list-style: none; counter-reset: s; border-top: 1px solid #cfdcea; }
-.dawn li { counter-increment: s; position: relative; padding: 1.5rem 0 1.5rem 3rem; border-bottom: 1px solid #cfdcea; }
-.dawn li::before { content: counter(s); position: absolute; left: 0; top: 1.25rem; font-size: 1.75rem; line-height: 1.4; font-weight: 700; }
-.dawn li p { font-weight: 700; }
-
-.faq { padding: 2rem 0 5rem; }
-.faq h2 { margin-bottom: 1.5rem; }
-details { border-bottom: 1px solid #cfdcea; }
-summary { padding: 1.125rem 0; font-weight: 700; font-size: 1.125rem; line-height: 1.5; cursor: pointer; }
-details p { margin: 0 0 1.5rem; }
-
-footer { background: #eaf3fc; padding: 3.5rem 0; font-size: .9375rem; }
-footer h2 { font: 700 1.0625rem/1.6 system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; letter-spacing: 0; margin-bottom: .75rem; }
-footer p { max-width: 46em; }
-footer ul { margin: 2rem 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .5rem 2rem; }
-
-@media (min-width: 60rem) {
-  .hero .wrap { grid-template-columns: 1fr var(--w); column-gap: 3.5rem; align-items: center; padding-bottom: 12rem; }
-  .brand { grid-column: 1 / -1; }
-  .day .wrap { grid-template-columns: var(--w) 1fr; gap: 1.5rem 5rem; }
-  .day h2, .day .note, #steps { grid-column: 2; justify-self: start; }
-  .day h2 { align-self: end; }
-  #steps { margin-left: -1rem; }
-  .movie { grid-area: 1 / 1 / 4 / 2; }
-  .day .note { align-self: start; }
-  .can { padding: 6rem 0; }
-  .grid { grid-template-columns: 1fr 1fr; gap: 4rem 3.5rem; }
-  .grid article { display: flex; flex-direction: column; }
-  .tile { margin-top: auto; }
-  .grid .wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: center; }
-  .promise dl { grid-template-columns: repeat(3, 1fr); gap: 3rem; }
-  .night dl { grid-template-columns: 1fr 1fr; gap: 2.5rem 3.5rem; }
-  .dawn .sky { padding-top: 5rem; }
-  .sun { width: 10.5rem; }
+/* 開いたとき、朝日がのぼり、アプリの画面がはずんで出る */
+.move .rise { animation: rise 1.6s cubic-bezier(.2, .8, .3, 1) both; } .move .main { animation: up .9s cubic-bezier(.3, 1.5, .5, 1) both; } @keyframes rise { from { transform: translateY(24rem); } } @keyframes up { from { transform: translateY(56px) scale(.94); } }
+.move .walk .feet svg { opacity: 0; } .move .walk.in .feet svg { opacity: 1; animation: pop .4s cubic-bezier(.3, 1.8, .5, 1) backwards; } .walk.in svg:nth-child(2) { animation-delay: .2s !important; } .walk.in svg:nth-child(3) { animation-delay: .4s !important; } .walk.in svg:nth-child(4) { animation-delay: .6s !important; } .walk.in svg:nth-child(5) { animation-delay: .8s !important; }
+.move .stars > * { opacity: 0; } .move .in .stars b { opacity: 1; animation: star 1.2s ease-out 2 backwards; } .stars b:nth-child(2n) { animation-delay: .3s !important; } .stars b:nth-child(3n) { animation-delay: .6s !important; } .move .in .stars svg { opacity: 1; animation: moon 1s cubic-bezier(.3, 1.5, .5, 1) backwards; } @keyframes star { from { scale: 0; } 50% { scale: 1.8; } } @keyframes moon { from { transform: translateY(40px) rotate(-40deg); } }
+/* 見えたところで、画面が少しせり上がる */
+.move main .pair img { transform: translateY(48px); transition: transform .9s cubic-bezier(.2, .8, .2, 1); } .move main .pair .in img { transform: none; }
+@media (min-width: 760px) {
+  .two { grid-template-columns: 1fr 1fr; } .two .tile { padding: 2.5rem; } .try { padding: 2rem; }
 }
-/* 光がゆっくりのぼる。動きを減らす設定と、対応していないブラウザでは止まったまま */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .sun { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
-  }
-}
-@keyframes rise { from { transform: translateY(5rem); } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button, .dusk, .late, .try figcaption span { transition: none; } .try .feet .on { animation: none; } }

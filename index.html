@@ -3,172 +3,148 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pocora（ポコラ）｜今日の1歩を、健康寿命の目安に。</title>
+<title>Pocora（ポコラ）｜健康寿命の目安がわかるアプリ</title>
 <meta name="description" content="歩数や睡眠の記録から、同じ年齢・性別の平均的な人と比べた「生活習慣から見た健康寿命の目安」がわかる Android アプリ。公開前のテストに参加してくださる方を探しています。">
 <meta name="okiba-verification" content="okiba-23887ef4acfa624e7bdb3f817225159b">
-<meta name="theme-color" content="#0c1932">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://pocora.app/">
-<link rel="icon" href="img/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="icon" href="img/icon.svg?v=364f47ad" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png?v=0879599c">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pocora.app/">
 <meta property="og:site_name" content="Pocora">
-<meta property="og:title" content="今日の1歩を、健康寿命の目安に。">
-<meta property="og:description" content="歩数や睡眠の記録から、同じ年齢・性別の平均的な人と比べた「生活習慣から見た健康寿命の目安」がわかる Android アプリです。">
-<meta property="og:image" content="https://pocora.app/img/og.png">
+<meta property="og:title" content="健康寿命の目安がわかるアプリ Pocora（ポコラ）">
+<meta property="og:description" content="歩いた分も、眠った分も。同じ年齢・性別の平均的な人と比べた「生活習慣から見た健康寿命の目安」がわかる Android アプリです。">
+<meta property="og:image" content="https://pocora.app/img/og.png?v=03fb8141">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="今日の1歩を、健康寿命の目安に。同年齢の男性の平均と比べた、健康寿命の目安 +1.8歳の例">
+<meta property="og:image:alt" content="健康寿命の目安がわかるアプリ Pocora。同年齢の男性の平均と比べた、健康寿命の目安 +0.8歳の画面の例">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="img/heading.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="top.css">
+<link rel="preload" href="img/heading.woff2?v=38c31fae" as="font" type="font/woff2" crossorigin>
+<link rel="prefetch" as="image" id="frames" href="img/morning.webp?v=ca53be04">
+<link rel="prefetch" as="image" id="walks" href="img/walk.webp?v=411cfef6">
+<link rel="stylesheet" href="top.css?v=7dd9e224">
 </head>
 <body>
-
-<header class="hero">
-  <div class="wrap">
-    <p class="brand"><img src="img/icon.svg" alt="" width="40" height="40">Pocora</p>
-    <div class="hero-text">
-      <p class="who">最近、体のことが気になり始めた方へ</p>
-      <h1>今日の1歩を、<br><span>健康寿命の</span><span>目安に。</span></h1>
-      <p>歩数や睡眠の記録から「生活習慣から見た健康寿命の目安」がわかる Android アプリ、Pocora（ポコラ）です。</p>
-      <a class="button" href="#test">公開前のテストに参加する</a>
-      <p class="spec"><span>Android 9 以上</span><span>20歳以上</span><span>無料</span></p>
-    </div>
-    <figure class="ui dark">
-      <img src="img/score-dark.webp" width="1408" height="1024" alt="アプリの画面。健康寿命の目安 +1.8歳、前日比 +0.2歳。直近7日の生活を、同年齢の男性の平均と比べて。">
-      <figcaption>同年齢の男性の平均と比べた例</figcaption>
-    </figure>
+<header class="hero wrap">
+  <p class="brand"><img src="img/icon.svg?v=364f47ad" alt="" width="72" height="72">Pocora</p>
+  <p class="who">きつい運動が続かなかった人へ</p>
+  <h1><span>健康寿命の目安が</span><span>わかるアプリ</span></h1>
+  <a class="button" href="#test">公開前のテストに参加する</a>
+  <p class="spec">Android・無料</p>
+  <div class="stage">
+    <i class="rise" aria-hidden="true"></i>
+    <img class="main" src="img/score.webp?v=704cd0e9" width="744" height="766" alt="アプリの画面の例。健康寿命の目安 +0.8歳、前日比 +0.1歳。内訳は運動 +0.2歳、睡眠 +0.6歳。直近7日の生活を、同年齢の男性の平均と比べて。">
   </div>
-  <div class="glow"></div>
 </header>
 
 <main>
-<section class="day">
-  <div class="wrap">
-    <h2><span>今日の生活が、</span><span>翌朝わかる</span></h2>
-    <div class="movie">
-      <video id="movie" width="1080" height="1108" poster="img/day.webp" muted loop playsinline preload="none" aria-label="アプリの動く画面。昼に、あと1,500歩の提案。夜に9,500歩で達成し、直近7日で達成できた日が3日から4日に。翌朝、健康寿命の目安は+1.8歳、前日比 +0.2歳。音はありません。"><source src="img/day.mp4" type="video/mp4"></video>
-      <button type="button" id="toggle" hidden>動きを止める</button>
-    </div>
-    <ol id="steps">
-      <li><b>昼</b>少しだけ多めの提案を見る</li>
-      <li><b>夜</b>できたら、丸が1つ増える</li>
-      <li><b>翌朝</b>結果を、前日比で見る</li>
-    </ol>
-    <p class="note">同年齢の男性の平均と比べた例です。画面はアプリのもので、記録は見本です</p>
+<section class="wrap">
+  <h2><span>歩いた分も、</span><span>眠った分も</span></h2>
+  <p class="sub">Pocora（ポコラ）は、歩数・睡眠・運動時間の記録を、同じ年齢・性別の平均的な人と比べて、健康寿命の目安を計算します。毎日の入力はいりません。</p>
+  <div class="pair">
+    <figure class="tile walk"><img src="img/steps.webp?v=27cadd86" width="360" height="368" loading="lazy" alt="アプリの画面の例。歩数、直近7日の平均 6,914歩、目安に使用中"><i class="feet" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3c2.200 0 3.500 2 3.500 5 0 2.500-1 4.500-3.200 4.500S6 10.500 6 8s.8-5 3-5zM7.200 14.500h4.300c.3 2.800-.5 4.500-2.100 4.500s-2.500-1.700-2.200-4.500z"/></svg><svg viewBox="0 0 24 24"><path d="M9 3c2.200 0 3.500 2 3.500 5 0 2.500-1 4.500-3.200 4.500S6 10.500 6 8s.8-5 3-5zM7.200 14.500h4.300c.3 2.800-.5 4.500-2.100 4.500s-2.500-1.700-2.200-4.500z"/></svg><svg viewBox="0 0 24 24"><path d="M9 3c2.200 0 3.500 2 3.500 5 0 2.500-1 4.500-3.200 4.500S6 10.500 6 8s.8-5 3-5zM7.200 14.500h4.300c.3 2.800-.5 4.500-2.100 4.500s-2.500-1.700-2.200-4.500z"/></svg><svg viewBox="0 0 24 24"><path d="M9 3c2.200 0 3.500 2 3.500 5 0 2.500-1 4.500-3.200 4.500S6 10.500 6 8s.8-5 3-5zM7.200 14.500h4.300c.3 2.800-.5 4.500-2.100 4.500s-2.500-1.700-2.200-4.500z"/></svg><svg viewBox="0 0 24 24"><path d="M9 3c2.200 0 3.500 2 3.500 5 0 2.500-1 4.500-3.200 4.500S6 10.500 6 8s.8-5 3-5zM7.200 14.500h4.300c.3 2.800-.5 4.500-2.100 4.500s-2.500-1.700-2.200-4.500z"/></svg></i></figure>
+    <figure class="tile sleep"><img src="img/sleep-dark.webp?v=0afa2c6f" width="360" height="368" loading="lazy" alt="アプリの画面の例。睡眠、直近7日の平均 7時間6分、目安に使用中"><i class="stars" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><svg viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/></svg></i></figure>
   </div>
 </section>
 
-<section class="can">
-  <div class="wrap">
-    <h2><span>Pocora で</span><span>できること</span></h2>
-    <div class="grid">
-      <article>
-        <h3>運動と睡眠、それぞれの目安がわかる</h3>
-        <p>健康寿命の目安の内訳を、年数で見られます。</p>
-        <figure class="tile meter"><img src="img/breakdown.webp" width="1408" height="564" loading="lazy" alt="アプリの画面。運動 +1.2歳、睡眠 +0.6歳。"><figcaption>同年齢の男性の平均と比べた例</figcaption></figure>
-      </article>
-      <article>
-        <h3>昨日からの変化は、前日比で</h3>
-        <p>直近7日の生活から、毎日計算します。</p>
-        <figure class="tile meter"><img src="img/change.webp" width="1120" height="448" loading="lazy" alt="アプリの画面。健康寿命の目安 +1.8歳、前日比 +0.2歳。"><figcaption>健康寿命の目安を、同年齢の男性の平均と比べた例</figcaption></figure>
-      </article>
-      <article>
-        <h3>今日できる一歩を、1つ</h3>
-        <p>あなたの記録をもとに、いつもより少しだけ多めに提案します。</p>
-        <figure class="tile"><img src="img/suggestion.webp" width="1536" height="568" loading="lazy" alt="アプリの画面。いつもより10分、多めに歩いてみませんか。6,400歩、目標 7,914歩（あと約16分）。"><figcaption>歩数の記録がある人への提案の例</figcaption></figure>
-      </article>
-      <article>
-        <h3>できた日が、丸でわかる</h3>
-        <p>できなかった日は、点線の丸になるだけです。</p>
-        <figure class="tile"><img src="img/dots.webp" width="1536" height="568" loading="lazy" alt="アプリの画面。直近7日で達成できた日は 4日。"><figcaption>直近7日の例</figcaption></figure>
-      </article>
-      <article class="wide">
-        <div><h3>振り返りは、できたことから</h3>
-        <p>4日以上記録した週は、日曜の夜に振り返りが届きます。先週より良くなったことと、来週に力を入れること1つがわかります。</p></div>
-        <figure class="tile"><img src="img/week.webp" width="1408" height="1180" loading="lazy" alt="アプリの画面。今週の生活は、健康寿命の目安で +4時間10分。先週は +1時間20分。2時間50分良くなりました。"><figcaption>同年齢の男性の平均と比べた、1週間の合計の例</figcaption></figure>
-      </article>
-    </div>
-  </div>
+<section class="walks" id="walk"><div class="wrap keepin">
+  <h2><span>今日できることを、</span><span>小さく提案</span></h2>
+  <figure class="tile try" id="try">
+    <i class="dusk" aria-hidden="true"></i><i class="late" aria-hidden="true"></i>
+    <figcaption><span class="a"><b>昼</b>いつもより、少しだけ多めに</span><span class="z"><b>夜</b>できたら、丸が1つ増える</span></figcaption>
+    <div class="card"><img src="img/noon.webp?v=60208795" width="744" height="582" loading="lazy" alt="アプリの画面の例。あと1,600歩、歩いてみませんか。6,200歩、目標 7,707歩。直近7日で達成できた日は3日。"><canvas width="744" height="622" role="img" aria-label="歩いたあとの画面の例。今日の提案を達成しました。7,950歩、目標 7,707歩。直近7日で達成できた日は4日。"></canvas></div>
+    <i class="feet" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3c2.200 0 3.500 2 3.500 5 0 2.500-1 4.500-3.200 4.500S6 10.500 6 8s.8-5 3-5zM7.200 14.500h4.300c.3 2.800-.5 4.500-2.100 4.500s-2.500-1.700-2.200-4.500z"/></svg><svg viewBox="0 0 24 24"><path d="M9 3c2.200 0 3.500 2 3.500 5 0 2.500-1 4.500-3.200 4.500S6 10.500 6 8s.8-5 3-5zM7.200 14.500h4.300c.3 2.800-.5 4.500-2.100 4.500s-2.500-1.700-2.200-4.500z"/></svg><svg viewBox="0 0 24 24"><path d="M9 3c2.200 0 3.500 2 3.500 5 0 2.500-1 4.500-3.200 4.500S6 10.500 6 8s.8-5 3-5zM7.200 14.500h4.300c.3 2.800-.5 4.500-2.100 4.500s-2.500-1.700-2.200-4.500z"/></svg><svg viewBox="0 0 24 24"><path d="M9 3c2.200 0 3.500 2 3.500 5 0 2.500-1 4.500-3.200 4.500S6 10.500 6 8s.8-5 3-5zM7.200 14.500h4.300c.3 2.800-.5 4.500-2.100 4.500s-2.500-1.700-2.200-4.500z"/></svg><svg viewBox="0 0 24 24"><path d="M9 3c2.200 0 3.500 2 3.500 5 0 2.500-1 4.500-3.200 4.500S6 10.500 6 8s.8-5 3-5zM7.200 14.500h4.300c.3 2.800-.5 4.500-2.100 4.500s-2.500-1.700-2.200-4.500z"/></svg><svg viewBox="0 0 24 24"><path d="M9 3c2.200 0 3.500 2 3.500 5 0 2.500-1 4.500-3.200 4.500S6 10.500 6 8s.8-5 3-5zM7.200 14.500h4.300c.3 2.800-.5 4.500-2.100 4.500s-2.500-1.700-2.200-4.500z"/></svg><svg viewBox="0 0 24 24"><path d="M9 3c2.200 0 3.500 2 3.500 5 0 2.500-1 4.500-3.200 4.500S6 10.500 6 8s.8-5 3-5zM7.200 14.500h4.300c.3 2.800-.5 4.500-2.100 4.500s-2.500-1.700-2.200-4.500z"/></svg><svg viewBox="0 0 24 24"><path d="M9 3c2.200 0 3.500 2 3.500 5 0 2.500-1 4.500-3.200 4.500S6 10.500 6 8s.8-5 3-5zM7.200 14.500h4.300c.3 2.800-.5 4.500-2.100 4.500s-2.500-1.700-2.200-4.500z"/></svg><svg viewBox="0 0 24 24"><path d="M9 3c2.200 0 3.500 2 3.500 5 0 2.500-1 4.500-3.200 4.500S6 10.500 6 8s.8-5 3-5zM7.200 14.500h4.300c.3 2.800-.5 4.500-2.100 4.500s-2.500-1.700-2.200-4.500z"/></svg><svg viewBox="0 0 24 24"><path d="M9 3c2.200 0 3.500 2 3.500 5 0 2.500-1 4.500-3.200 4.500S6 10.500 6 8s.8-5 3-5zM7.200 14.500h4.300c.3 2.800-.5 4.500-2.100 4.500s-2.500-1.700-2.200-4.500z"/></svg><svg viewBox="0 0 24 24"><path d="M9 3c2.200 0 3.500 2 3.500 5 0 2.500-1 4.500-3.200 4.500S6 10.500 6 8s.8-5 3-5zM7.200 14.500h4.300c.3 2.800-.5 4.500-2.100 4.500s-2.500-1.700-2.200-4.500z"/></svg><svg viewBox="0 0 24 24"><path d="M9 3c2.200 0 3.500 2 3.500 5 0 2.500-1 4.500-3.200 4.500S6 10.500 6 8s.8-5 3-5zM7.200 14.500h4.300c.3 2.800-.5 4.500-2.100 4.500s-2.500-1.700-2.200-4.500z"/></svg></i>
+  </figure>
+  <p class="sub after">できない日も、点線の丸になるだけ。連続で数えないので、途切れません。</p>
+</div></section>
+
+<section class="dawn" id="dawn">
+  <div class="pin"><i class="sky"></i><div class="wrap">
+    <h2><span>昨日の結果が、</span><span>朝にわかる</span></h2>
+    <p class="sub"><span>同年齢の男性の平均と比べた例です。</span><span>下がる日もあります。</span></p>
+    <div class="turn"><i class="sun"></i><img src="img/yesterday.webp?v=56590e96" width="744" height="766" loading="lazy" alt="アプリの画面の例。前の日の夜、健康寿命の目安 +0.7歳。直近7日の生活を、同年齢の男性の平均と比べて。"><canvas class="day" width="744" height="766" role="img" aria-label="アプリの画面の例。翌朝、健康寿命の目安 +0.8歳、前日比 +0.1歳。"></canvas></div>
+    <p class="step"><span>昨日の夜 <b>+0.7歳</b></span><i aria-hidden="true"></i><span class="now">今朝 <b>+0.8歳</b></span></p>
+  </div></div>
 </section>
 
-<section class="promise">
-  <div class="wrap">
-    <h2><span>Pocora の</span><span>約束</span></h2>
-    <dl>
-      <div><dt>責めません</dt><dd>数えるのは、できた日だけです。</dd></div>
-      <div><dt>無理をすすめません</dt><dd>提案は、いつもより少しだけ。体調がすぐれない日は休みましょう。</dd></div>
-      <div><dt>休んでも、また始められます</dt><dd>連続の日数は数えないので、途切れることもありません。</dd></div>
-    </dl>
-  </div>
-</section>
-
-<section class="night">
-  <div class="wrap">
-    <h2><span>記録は、</span><span>スマホの中だけで</span><span>使います</span></h2>
-    <dl>
-      <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 10H15.5Q20 10 20 14.5V16.5Q20 21 15.5 21H8.5Q4 21 4 16.5V14.5Q4 10 8.5 10ZM7.5 10V7.5A4.5 4.5 0 0 1 16.5 7.5V10M12 14.6V16.6"/></svg>外へ送れません</dt><dd>インターネットにつなぐ権限がないアプリです。記録や結果は、作り手にも届きません。</dd></div>
-      <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.8 10.5Q12 -1 21.2 10.5Q22.3 12 21.2 13.5Q12 25 2.8 13.5Q1.7 12 2.8 10.5ZM8.6 12a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0Z"/></svg>読み取るだけです</dt><dd>Health Connect（ヘルスコネクト）の記録を、書き換えたり追加したりしません。</dd></div>
-      <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.1Q12 2.4 13.7 3.1L18.5 5Q20 5.6 20 7.4C20 14.6 17.6 18.5 13.4 20.8Q12 21.6 10.6 20.8C6.4 18.5 4 14.6 4 7.4Q4 5.6 5.5 5ZM9 11.5H15M12 8.5V14.5"/></svg>広告も分析もありません</dt><dd>どう使ったかも集めていません。</dd></div>
-      <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 12a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0Z"/><path d="M9.6 4.4C10 1.3 14 1.3 14.4 4.4Q15 6.2 17.3 6.1C20.6 5 22.4 8.5 20 10.5Q18.8 12 20 13.5C22.4 15.5 20.6 19 17.3 17.9Q15 17.8 14.4 19.6C14 22.7 10 22.7 9.6 19.6Q9 17.8 6.7 17.9C3.4 19 1.6 15.5 4 13.5Q5.2 12 4 10.5C1.6 8.5 3.4 5 6.7 6.1Q9 6.2 9.6 4.4Z"/></svg>許可は、いつでも外せます</dt><dd>歩数だけ、のように選んで許可できます。</dd></div>
-    </dl>
-    <p><a href="privacy/">プライバシーポリシー</a></p>
+<section class="wrap">
+  <div class="two words">
+    <div class="tile keep"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 10H15.5Q20 10 20 14.5V16.5Q20 21 15.5 21H8.5Q4 21 4 16.5V14.5Q4 10 8.5 10ZM7.5 10V7.5A4.5 4.5 0 0 1 16.5 7.5V10M12 14.6V16.6"/></svg><h2><span>記録は、作り手にも</span><span>届きません</span></h2><p>インターネットにつなぐ権限がないアプリです。計算は、すべてスマホの中で行います。</p></div>
+    <div class="tile maker"><p class="by"><img src="img/maker.webp?v=17994106" width="96" height="96" loading="lazy" alt=""><span>作り手より</span></p><p>計測した数字が出るだけのアプリでは、習慣は変えられませんでした。</p><p>習慣のバロメーターを作ることで、今は規則正しい運動と睡眠が継続できています。</p></div>
   </div>
 </section>
 
 <!-- 公開前のテストの参加の案内。募集が終わったら、この節とトップのボタンを Google Play への案内に替える -->
-<section class="dawn" id="test">
-  <div class="sky"><i class="sun"></i><h2><span>公開前のテストに</span><span>参加してくださる方を</span><span>探しています</span></h2></div>
-  <div class="ground"><div class="wrap">
-    <p>Android 9 以上のスマホと日本の Google Play をお使いの、20歳以上の方が対象です。1 と 2 は、どちらも Google Play で使っているアカウントで開いてください。</p>
+<section class="wrap" id="test">
+  <div class="join">
+    <h2><span>公開前に、14日間</span><span>試してみませんか</span></h2>
+    <p class="sub">Android 9 以上・20歳以上の方が対象です。Google Play で使っているアカウントで、1から順に開いてください。</p>
     <ol>
-      <li><p>Google グループ「pocora テスター」に参加する</p>
-        <a class="button" href="https://groups.google.com/g/pocora-testers/about">グループに参加する</a></li>
-      <li><p>テスターになって、アプリを入れる</p>
-        <a class="button" href="https://play.google.com/apps/testing/app.pocora">テスト参加のページを開く</a></li>
+      <li><a class="button" href="https://groups.google.com/g/pocora-testers/about"><b>1</b>グループに参加する</a></li>
+      <li><a class="button" href="https://play.google.com/apps/testing/app.pocora"><b>2</b>テスト参加のページを開く</a></li>
     </ol>
-    <p>アプリを一度開いて、14日間、テストに参加したまま入れておいてください。</p>
-    <p>歩数や睡眠の記録が、作り手に届くことはありません。いつでもやめられます。</p>
-  </div></div>
+    <p class="fine">アプリを一度開いて、14日間そのまま入れておいてください。いつでもやめられます。</p>
+  </div>
 </section>
 
-<section class="faq">
-  <div class="wrap">
-    <h2><span>よくある質問</span></h2>
-    <details><summary>寿命の予測ですか</summary><p>いいえ、予測ではありません。研究と統計をもとに、生活習慣から計算した目安です。同じ年齢・性別の平均的な人と比べます。</p></details>
-    <details><summary>スマートウォッチは必要ですか</summary><p>なくても、歩数だけで使えます。Android 14 以降は、スマホだけで歩数を記録できます。Android 13 以前は、Health Connect に歩数を記録するアプリが必要です。</p></details>
-    <details><summary>毎日の入力はいりますか</summary><p>いりません。スマホやスマートウォッチから Health Connect に集まった記録を読み取ります。</p></details>
-    <details><summary>すぐに目安が見られますか</summary><p>直近7日のうち、4日分の記録がそろうと見られます。すでに Health Connect に記録がある方は、入れた日から見られます。</p></details>
-    <details><summary>iPhone でも使えますか</summary><p>今は Android だけです。</p></details>
+<section class="wrap faq">
+  <h2><span>よくある質問</span></h2>
+  <div>
+  <details><summary>寿命の予測ですか</summary><p>いいえ、予測ではありません。研究と統計をもとに、生活習慣から計算した、健康寿命の目安です。同じ年齢・性別の平均的な人と比べます。</p></details>
+  <details><summary>スマートウォッチは必要ですか</summary><p>なくても、歩数だけで使えます。Android 14 以降は、スマホだけで歩数を記録できます。Android 13 以前は、Health Connect に歩数を記録するアプリが必要です。</p></details>
+  <details><summary>毎日の入力はいりますか</summary><p>いりません。スマホやスマートウォッチから Health Connect に集まった記録を読み取ります。</p></details>
+  <details><summary>すぐに健康寿命の目安が見られますか</summary><p>直近7日のうち、4日分の記録がそろうと、健康寿命の目安が見られます。すでに Health Connect に記録がある方は、入れた日から見られます。</p></details>
+  <details><summary>iPhone でも使えますか</summary><p>今は Android だけです。</p></details>
   </div>
 </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <h2>数値について</h2>
-    <p>健康寿命の目安は、研究と統計をもとに生活習慣から計算したもので、予測ではありません。使っている研究と統計の出典は、アプリの「この数値の考え方」で見られます。</p>
-    <p>本アプリは医療機器ではなく、病気の診断・治療・治癒・予防を行うものではありません。体調に不安がある場合は、医療機関に相談してください。</p>
-    <ul>
-      <li><a href="privacy/">プライバシーポリシー</a></li>
-      <li>お問い合わせ：<a href="mailto:support@pocora.app">support@pocora.app</a></li>
-      <li>運営者：Katsunori Osanai</li>
-    </ul>
-  </div>
+<footer class="wrap">
+  <h2>数値について</h2>
+  <p>健康寿命の目安は、研究と統計をもとに生活習慣から計算したもので、予測ではありません。使っている研究と統計の出典は、アプリの「この数値の考え方」で見られます。</p>
+  <p>本アプリは医療機器ではなく、病気の診断・治療・治癒・予防を行うものではありません。体調に不安がある場合は、医療機関に相談してください。</p>
+  <ul><li>運営者：Katsunori Osanai</li><li><a href="https://pocora.app/privacy/">プライバシーポリシー</a></li><li>お問い合わせ：<a href="mailto:support@pocora.app">support@pocora.app</a></li></ul>
 </footer>
 <script>
-// 動く紹介：見えている間だけ動かす。止めたら、押すまで動かさない。動きを減らす設定では、はじめから止めておく
 (() => {
-  const v = document.getElementById('movie'), b = document.getElementById('toggle'), s = [...document.getElementById('steps').children]
-  let stopped = matchMedia('(prefers-reduced-motion: reduce)').matches, seen = false
-  const label = () => { b.textContent = v.paused ? '動きを見る' : '動きを止める' }
-  const run = () => { if (seen && !stopped) v.play().catch(() => {}); else v.pause() }
-  b.hidden = false; label()
-  b.onclick = () => { stopped = !v.paused; seen = true; run() }
-  v.onplay = v.onpause = label
-  v.ontimeupdate = () => { const t = v.currentTime, n = t < 2.97 ? 0 : t < 6.5 ? 1 : 2; s.forEach((e, i) => e.classList.toggle('on', i === n)) }
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; run() }, { threshold: .4 }).observe(v)
+  const $ = (q, e = document) => e.querySelector(q), root = document.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const k = (a, b, v) => Math.max(0, Math.min(1, (v - a) / (b - a))), wait = ms => new Promise(r => setTimeout(r, ms))
+  // 場面を留めるか：アドレス欄が出ているときの高さ（100svh）に中身が入るなら留める。スマホでアドレス欄が出入りしただけでは決め直さない
+  const pinned = (s, c, box, then) => { let w = 0; const fit = () => { const p = document.createElement('i'); p.style.cssText = 'position:absolute;height:100svh'; document.body.append(p); const h = p.offsetHeight; p.remove(); w = innerWidth; s.classList.remove(c); if (!still && box.offsetHeight + 16 <= h) s.classList.add(c); then() }
+    addEventListener('resize', () => innerWidth === w && matchMedia('(pointer: coarse)').matches ? then() : fit()); document.fonts.ready.then(fit); addEventListener('load', fit); fit() }
+  // 並べた画像から、1コマをカードに描く
+  const film = (id, cv, cols, w, h, ready) => { const im = new Image(), cx = cv.getContext('2d'); let last = -1; const f = n => { if (!im.naturalWidth || n === last) return; last = n; cx.clearRect(0, 0, w, h); cx.drawImage(im, n % cols * w, (n / cols | 0) * h, w, h, 0, 0, w, h) }; im.onload = () => { last = -1; ready() }; im.src = $(id).getAttribute('href'); return f }
+  // できたとき、光の粒がカードのまわりに散る（1秒で消える）
+  const glow = e => { if (still || !e.animate) return; for (let i = 0; i < 18; i++) { const p = document.createElement('i'), a = i / 18 * 2 * Math.PI, s = 8 + i % 3 * 5; p.className = 'spark'; p.style.cssText = `width:${s}px;height:${s}px;left:${50 + 46 * Math.cos(a)}%;top:${50 + 46 * Math.sin(a)}%`; e.append(p); p.animate([{ transform: 'scale(0)', opacity: 1 }, { transform: `translate(${Math.cos(a) * 34}px,${Math.sin(a) * 60}px) scale(1)`, opacity: 1, offset: .5 }, { transform: `translate(${Math.cos(a) * 44}px,${Math.sin(a) * 80}px) scale(.3)`, opacity: 0 }], { duration: 1000 + i % 4 * 90, easing: 'cubic-bezier(.2,.7,.3,1)' }).onfinish = () => p.remove() } }
+
+  // 送ると歩く：場面を画面に留め、送った分だけ 6,200歩から7,700歩へ（.04〜.66）。歩ききったら今日の提案を達成し、空が夜になる。残りは、達成を見る間。
+  // 留められない画面（低い、文字が大きい、動きを減らす設定）では、カードが画面の下から真ん中へ来るまでに歩く。
+  // 速く送っても1コマずつ追いつく。戻すと、歩いた分も戻る。画面の外にいる間は、その位置のコマに合わせておく
+  { const s = $('#walk'), box = $('.keepin', s), t = $('#try'), card = $('.card', t), feet = [...t.querySelectorAll('.feet svg')], late = { 12: 64, 23: 64, 24: 96 }; let n = 0, goal = 0, busy = false
+    const f = film('#walks', $('canvas', t), 5, 744, 622, () => { f(0); t.classList.add('ready'); look() })
+    const show = i => { f(i); t.style.setProperty('--n', i > 10 ? 4 : i * .3); feet.forEach((e, j) => e.classList.toggle('on', j < (i > 10 ? 12 : i * .9))) }
+    const at = () => { const c = card.getBoundingClientRect(); return (c.top + c.height / 2) / innerHeight }, seen = () => at() >= 0 && at() <= 1
+    const where = () => { const p = s.classList.contains('stay') ? k(.04, .66, -s.getBoundingClientRect().top / (s.offsetHeight - innerHeight)) : k(.8, .5, at()); return p > (goal === 25 ? .94 : .999) ? 25 : Math.round(p * 10) } // 達成のさかい目では、少し戻しただけで消えないようにする
+    const put = i => { show(n = i); t.classList.toggle('done', i > 10) }
+    const look = () => { if (!t.classList.contains('ready')) return; goal = where(); if (busy) return; if (still || !seen()) put(goal); else if (n !== goal) go() }
+    const go = async () => { busy = true; while (n !== goal && seen()) { const up = n < goal; put(n + (up ? 1 : -1)); if (up && n === 20) glow(card); await wait(n > 10 ? up && late[n] || 32 : up ? 110 : 60) } busy = false; if (n !== goal) put(goal) }
+    addEventListener('scroll', () => requestAnimationFrame(look), { passive: true })
+    pinned(s, 'stay', box, look) }
+
+  // 夜明け：場面を画面に留め、送った分だけ進める。入ってすぐ 夜が明ける（.04〜.42）→ アプリのメーターが前の日の位置から今朝へ動く（.5〜.84）
+  { const d = $('#dawn'), turn = $('.turn', d); let was = true
+    const f = film('#frames', $('canvas', d), 4, 744, 766, () => set())
+    const set = () => { const on = d.classList.contains('hold'), p = on ? k(0, 1, -d.getBoundingClientRect().top / (d.offsetHeight - innerHeight)) : 1, t = k(.5, .84, p), after = t > .5
+      d.style.setProperty('--d', k(.04, .42, p).toFixed(3)); d.classList.toggle('after', after); if (on && after && !was) glow(turn); was = after; f(Math.round(t * 15)) }
+    addEventListener('scroll', () => requestAnimationFrame(set), { passive: true }); pinned(d, 'hold', $('.wrap', d), set) }
+
+  if (still) return
+  root.classList.add('move')
+  const o = new IntersectionObserver(a => a.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); o.unobserve(e.target) } }), { threshold: .35 })
+  document.querySelectorAll('main .tile').forEach(e => o.observe(e))
+  // 歩数と睡眠のカードは、さわると足あとと星がもう一度動く
+  document.querySelectorAll('.pair .tile').forEach(e => e.addEventListener('pointerdown', () => { e.classList.remove('in'); void e.offsetWidth; e.classList.add('in') }))
 })()
 </script>
 </body>
