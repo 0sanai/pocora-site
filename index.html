@@ -3,34 +3,173 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pocora</title>
-<meta name="description" content="Health Connect の記録から、生活習慣から見た健康寿命の目安を示す Android アプリ。">
+<title>Pocora（ポコラ）｜今日の1歩を、健康寿命の目安に。</title>
+<meta name="description" content="歩数や睡眠の記録から、同じ年齢・性別の平均的な人と比べた「生活習慣から見た健康寿命の目安」がわかる Android アプリ。公開前のテストに参加してくださる方を探しています。">
 <meta name="okiba-verification" content="okiba-23887ef4acfa624e7bdb3f817225159b">
-<link rel="stylesheet" href="/style.css">
+<meta name="theme-color" content="#0c1932">
+<link rel="canonical" href="https://pocora.app/">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pocora.app/">
+<meta property="og:site_name" content="Pocora">
+<meta property="og:title" content="今日の1歩を、健康寿命の目安に。">
+<meta property="og:description" content="歩数や睡眠の記録から、同じ年齢・性別の平均的な人と比べた「生活習慣から見た健康寿命の目安」がわかる Android アプリです。">
+<meta property="og:image" content="https://pocora.app/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="今日の1歩を、健康寿命の目安に。同年齢の男性の平均と比べた、健康寿命の目安 +1.8歳の例">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="img/heading.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="top.css">
 </head>
 <body>
-<main>
-<h1>Pocora</h1>
-<p class="lead">Health Connect の記録から、同じ年齢・性別の平均的な人と比べた「生活習慣から見た健康寿命の目安」を示す Android アプリです。</p>
-<h2 id="test">公開前のテストに参加してくださる方を探しています</h2>
-<p>Android 9 以上のスマホと日本の Google Play をお使いの、20歳以上の方が対象です。1 と 2 は、どちらも Google Play で使っているアカウントで開いてください。</p>
-<ol class="steps">
-  <li>Google グループ「pocora テスター」に参加する
-    <a class="button" href="https://groups.google.com/g/pocora-testers/about">グループに参加する</a></li>
-  <li>テスターになって、アプリを入れる
-    <a class="button" href="https://play.google.com/apps/testing/app.pocora">テスト参加のページを開く</a></li>
-</ol>
-<p>アプリを一度開いて、14日間、テストに参加したまま入れておいてください。</p>
-<p class="note">歩数や睡眠の記録が、作り手に届くことはありません。いつでもやめられます。</p>
 
-<h2>このアプリについて</h2>
-<ul>
-  <li><a href="/privacy/">プライバシーポリシー</a></li>
-  <li>お問い合わせ：<a href="mailto:support@pocora.app">support@pocora.app</a></li>
-</ul>
-<footer>
-  <p>運営者：Katsunori Osanai</p>
-</footer>
+<header class="hero">
+  <div class="wrap">
+    <p class="brand"><img src="img/icon.svg" alt="" width="40" height="40">Pocora</p>
+    <div class="hero-text">
+      <p class="who">最近、体のことが気になり始めた方へ</p>
+      <h1>今日の1歩を、<br><span>健康寿命の</span><span>目安に。</span></h1>
+      <p>歩数や睡眠の記録から「生活習慣から見た健康寿命の目安」がわかる Android アプリ、Pocora（ポコラ）です。</p>
+      <a class="button" href="#test">公開前のテストに参加する</a>
+      <p class="spec"><span>Android 9 以上</span><span>20歳以上</span><span>無料</span></p>
+    </div>
+    <figure class="ui dark">
+      <img src="img/score-dark.webp" width="1408" height="1024" alt="アプリの画面。健康寿命の目安 +1.8歳、前日比 +0.2歳。直近7日の生活を、同年齢の男性の平均と比べて。">
+      <figcaption>同年齢の男性の平均と比べた例</figcaption>
+    </figure>
+  </div>
+  <div class="glow"></div>
+</header>
+
+<main>
+<section class="day">
+  <div class="wrap">
+    <h2><span>今日の生活が、</span><span>翌朝わかる</span></h2>
+    <div class="movie">
+      <video id="movie" width="1080" height="1108" poster="img/day.webp" muted loop playsinline preload="none" aria-label="アプリの動く画面。昼に、あと1,500歩の提案。夜に9,500歩で達成し、直近7日で達成できた日が3日から4日に。翌朝、健康寿命の目安は+1.8歳、前日比 +0.2歳。音はありません。"><source src="img/day.mp4" type="video/mp4"></video>
+      <button type="button" id="toggle" hidden>動きを止める</button>
+    </div>
+    <ol id="steps">
+      <li><b>昼</b>少しだけ多めの提案を見る</li>
+      <li><b>夜</b>できたら、丸が1つ増える</li>
+      <li><b>翌朝</b>結果を、前日比で見る</li>
+    </ol>
+    <p class="note">同年齢の男性の平均と比べた例です。画面はアプリのもので、記録は見本です</p>
+  </div>
+</section>
+
+<section class="can">
+  <div class="wrap">
+    <h2><span>Pocora で</span><span>できること</span></h2>
+    <div class="grid">
+      <article>
+        <h3>運動と睡眠、それぞれの目安がわかる</h3>
+        <p>健康寿命の目安の内訳を、年数で見られます。</p>
+        <figure class="tile meter"><img src="img/breakdown.webp" width="1408" height="564" loading="lazy" alt="アプリの画面。運動 +1.2歳、睡眠 +0.6歳。"><figcaption>同年齢の男性の平均と比べた例</figcaption></figure>
+      </article>
+      <article>
+        <h3>昨日からの変化は、前日比で</h3>
+        <p>直近7日の生活から、毎日計算します。</p>
+        <figure class="tile meter"><img src="img/change.webp" width="1120" height="448" loading="lazy" alt="アプリの画面。健康寿命の目安 +1.8歳、前日比 +0.2歳。"><figcaption>健康寿命の目安を、同年齢の男性の平均と比べた例</figcaption></figure>
+      </article>
+      <article>
+        <h3>今日できる一歩を、1つ</h3>
+        <p>あなたの記録をもとに、いつもより少しだけ多めに提案します。</p>
+        <figure class="tile"><img src="img/suggestion.webp" width="1536" height="568" loading="lazy" alt="アプリの画面。いつもより10分、多めに歩いてみませんか。6,400歩、目標 7,914歩（あと約16分）。"><figcaption>歩数の記録がある人への提案の例</figcaption></figure>
+      </article>
+      <article>
+        <h3>できた日が、丸でわかる</h3>
+        <p>できなかった日は、点線の丸になるだけです。</p>
+        <figure class="tile"><img src="img/dots.webp" width="1536" height="568" loading="lazy" alt="アプリの画面。直近7日で達成できた日は 4日。"><figcaption>直近7日の例</figcaption></figure>
+      </article>
+      <article class="wide">
+        <div><h3>振り返りは、できたことから</h3>
+        <p>4日以上記録した週は、日曜の夜に振り返りが届きます。先週より良くなったことと、来週に力を入れること1つがわかります。</p></div>
+        <figure class="tile"><img src="img/week.webp" width="1408" height="1180" loading="lazy" alt="アプリの画面。今週の生活は、健康寿命の目安で +4時間10分。先週は +1時間20分。2時間50分良くなりました。"><figcaption>同年齢の男性の平均と比べた、1週間の合計の例</figcaption></figure>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="promise">
+  <div class="wrap">
+    <h2><span>Pocora の</span><span>約束</span></h2>
+    <dl>
+      <div><dt>責めません</dt><dd>数えるのは、できた日だけです。</dd></div>
+      <div><dt>無理をすすめません</dt><dd>提案は、いつもより少しだけ。体調がすぐれない日は休みましょう。</dd></div>
+      <div><dt>休んでも、また始められます</dt><dd>連続の日数は数えないので、途切れることもありません。</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="night">
+  <div class="wrap">
+    <h2><span>記録は、</span><span>スマホの中だけで</span><span>使います</span></h2>
+    <dl>
+      <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 10H15.5Q20 10 20 14.5V16.5Q20 21 15.5 21H8.5Q4 21 4 16.5V14.5Q4 10 8.5 10ZM7.5 10V7.5A4.5 4.5 0 0 1 16.5 7.5V10M12 14.6V16.6"/></svg>外へ送れません</dt><dd>インターネットにつなぐ権限がないアプリです。記録や結果は、作り手にも届きません。</dd></div>
+      <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.8 10.5Q12 -1 21.2 10.5Q22.3 12 21.2 13.5Q12 25 2.8 13.5Q1.7 12 2.8 10.5ZM8.6 12a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0Z"/></svg>読み取るだけです</dt><dd>Health Connect（ヘルスコネクト）の記録を、書き換えたり追加したりしません。</dd></div>
+      <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.1Q12 2.4 13.7 3.1L18.5 5Q20 5.6 20 7.4C20 14.6 17.6 18.5 13.4 20.8Q12 21.6 10.6 20.8C6.4 18.5 4 14.6 4 7.4Q4 5.6 5.5 5ZM9 11.5H15M12 8.5V14.5"/></svg>広告も分析もありません</dt><dd>どう使ったかも集めていません。</dd></div>
+      <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 12a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0Z"/><path d="M9.6 4.4C10 1.3 14 1.3 14.4 4.4Q15 6.2 17.3 6.1C20.6 5 22.4 8.5 20 10.5Q18.8 12 20 13.5C22.4 15.5 20.6 19 17.3 17.9Q15 17.8 14.4 19.6C14 22.7 10 22.7 9.6 19.6Q9 17.8 6.7 17.9C3.4 19 1.6 15.5 4 13.5Q5.2 12 4 10.5C1.6 8.5 3.4 5 6.7 6.1Q9 6.2 9.6 4.4Z"/></svg>許可は、いつでも外せます</dt><dd>歩数だけ、のように選んで許可できます。</dd></div>
+    </dl>
+    <p><a href="privacy/">プライバシーポリシー</a></p>
+  </div>
+</section>
+
+<!-- 公開前のテストの参加の案内。募集が終わったら、この節とトップのボタンを Google Play への案内に替える -->
+<section class="dawn" id="test">
+  <div class="sky"><i class="sun"></i><h2><span>公開前のテストに</span><span>参加してくださる方を</span><span>探しています</span></h2></div>
+  <div class="ground"><div class="wrap">
+    <p>Android 9 以上のスマホと日本の Google Play をお使いの、20歳以上の方が対象です。1 と 2 は、どちらも Google Play で使っているアカウントで開いてください。</p>
+    <ol>
+      <li><p>Google グループ「pocora テスター」に参加する</p>
+        <a class="button" href="https://groups.google.com/g/pocora-testers/about">グループに参加する</a></li>
+      <li><p>テスターになって、アプリを入れる</p>
+        <a class="button" href="https://play.google.com/apps/testing/app.pocora">テスト参加のページを開く</a></li>
+    </ol>
+    <p>アプリを一度開いて、14日間、テストに参加したまま入れておいてください。</p>
+    <p>歩数や睡眠の記録が、作り手に届くことはありません。いつでもやめられます。</p>
+  </div></div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <h2><span>よくある質問</span></h2>
+    <details><summary>寿命の予測ですか</summary><p>いいえ、予測ではありません。研究と統計をもとに、生活習慣から計算した目安です。同じ年齢・性別の平均的な人と比べます。</p></details>
+    <details><summary>スマートウォッチは必要ですか</summary><p>なくても、歩数だけで使えます。Android 14 以降は、スマホだけで歩数を記録できます。Android 13 以前は、Health Connect に歩数を記録するアプリが必要です。</p></details>
+    <details><summary>毎日の入力はいりますか</summary><p>いりません。スマホやスマートウォッチから Health Connect に集まった記録を読み取ります。</p></details>
+    <details><summary>すぐに目安が見られますか</summary><p>直近7日のうち、4日分の記録がそろうと見られます。すでに Health Connect に記録がある方は、入れた日から見られます。</p></details>
+    <details><summary>iPhone でも使えますか</summary><p>今は Android だけです。</p></details>
+  </div>
+</section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <h2>数値について</h2>
+    <p>健康寿命の目安は、研究と統計をもとに生活習慣から計算したもので、予測ではありません。使っている研究と統計の出典は、アプリの「この数値の考え方」で見られます。</p>
+    <p>本アプリは医療機器ではなく、病気の診断・治療・治癒・予防を行うものではありません。体調に不安がある場合は、医療機関に相談してください。</p>
+    <ul>
+      <li><a href="privacy/">プライバシーポリシー</a></li>
+      <li>お問い合わせ：<a href="mailto:support@pocora.app">support@pocora.app</a></li>
+      <li>運営者：Katsunori Osanai</li>
+    </ul>
+  </div>
+</footer>
+<script>
+// 動く紹介：見えている間だけ動かす。止めたら、押すまで動かさない。動きを減らす設定では、はじめから止めておく
+(() => {
+  const v = document.getElementById('movie'), b = document.getElementById('toggle'), s = [...document.getElementById('steps').children]
+  let stopped = matchMedia('(prefers-reduced-motion: reduce)').matches, seen = false
+  const label = () => { b.textContent = v.paused ? '動きを見る' : '動きを止める' }
+  const run = () => { if (seen && !stopped) v.play().catch(() => {}); else v.pause() }
+  b.hidden = false; label()
+  b.onclick = () => { stopped = !v.paused; seen = true; run() }
+  v.onplay = v.onpause = label
+  v.ontimeupdate = () => { const t = v.currentTime, n = t < 2.97 ? 0 : t < 6.5 ? 1 : 2; s.forEach((e, i) => e.classList.toggle('on', i === n)) }
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; run() }, { threshold: .4 }).observe(v)
+})()
+</script>
 </body>
 </html>
